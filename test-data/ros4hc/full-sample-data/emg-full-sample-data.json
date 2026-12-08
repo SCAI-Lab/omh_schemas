@@ -2,15 +2,37 @@
   "header": {
     "uuid": "456e7890-babc-45d1-89ef-987654321abc",
     "schema_id": {
-      "namespace": "org.example.emg",
-      "name": "emg-data",
+      "namespace": "ros4hc",
+      "name": "emg-info",
       "version": "1.0"
     },
     "source_creation_date_time": "2025-07-04T14:00:00Z",
     "modality": "sensed",
     "acquisition_rate": {
-      "value": 1000,
-      "unit": "Hz"
+      "number_of_times": 1000,
+      "time_window": {
+        "value": 1,
+        "unit": "sec"
+      }
+    },
+    "session_id": "emg-session-20250704-xyz987",
+    "time_synchronization": {
+        "method": "ntp",
+        "expected_accuracy_ms": 5
+    },
+    "data_path": {
+        "path": "direct",
+        "vendor_processing": [],
+        "clock_configurable": true
+    },
+    "signal_quality_method": {
+        "name": "template-matching SQI",
+        "version": "1.0",
+        "reference": "https://example.org/sqi-method"
+    },
+    "data_size": {
+      "window_size_samples": 200,
+      "quality_window_size_samples": 200
     },
     "device_identity": {
       "device_manufacturer": "BioMotion Tech",
@@ -18,23 +40,21 @@
       "device_type": "wearable",
       "device_serial_number": "BM-EMG-000987"
     },
-    "emg_info": {
-      "sampling_frequency": {
-        "value": 1000,
-        "unit": "Hz"
-      },
-      "window_size_samples": 200,
-      "quality_window_size_samples": 200,
-      "units": "uV",
+    "measurement_specification": {
+      "measuring_unit": "uV",
       "gain": 1.0,
-      "adc_resolution": 16,
-      "electrode_placement": ["Biceps"],
-      "electrode_type": "Surface",
-      "external_device": "Unknown",
-      "signal_mode": "Surface"
+      "adc_resolution": 16
+    },
+    "emg_info": {
+      "units": "uV",
+      "electrode_placement": ["biceps"],
+      "electrode_type": ["surface"],
+      "signal_mode": "surface"
     }
   },
   "body": {
+      "sequence_number": 42,
+      "timestamp_source": "device",
     "session_id": "emg-session-20250704-xyz987",
     "channel_size": 1,
     "sample_size": 200,
@@ -82,8 +102,8 @@
     ],
     "effective_time_frame": {
       "time_interval": {
-        "start_time": "2025-07-04T14:00:00Z",
-        "end_time": "2025-07-04T14:00:00.200Z"
+        "start_date_time": "2025-07-04T14:00:00Z",
+        "end_date_time": "2025-07-04T14:00:00.200Z"
       }
     }
   }

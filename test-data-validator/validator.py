@@ -2,7 +2,8 @@ import os
 
 from jsonschema import validate, RefResolver, ValidationError, Draft202012Validator
 from validator_types import SchemaFile, DataFile, SchemaId
-from ieee_url_workaround import ieee_schema_directories, create_synthetic_ieee_schema
+from ieee_url_workaround import ieee_schema_directories, create_synthetic_ieee_schema, load_local_ieee_schemas
+from ros4hc_validator import ros4hc_namespace, validate_ros4hc_data_files
 import sys
 import traceback
 
@@ -53,6 +54,10 @@ def load_synthetic_ieee_schemas():
         total_loaded += 1
 
     print("Loaded {} synthetic IEEE schemas.".format(total_loaded))
+
+    local_ieee_schemas = load_local_ieee_schemas()
+    ref_resolver_store.update(local_ieee_schemas)
+    print("Loaded {} local IEEE schemas.".format(len(ieee_schema_directories)))
 
 
 def validate_data_file_against_schema(data_file: DataFile, schema_file: SchemaFile) -> bool:
@@ -139,10 +144,17 @@ def is_data_file(filename: str):
     return filename.find(".json") > -1
 
 
+def skip_ros4hc_directory(path: str, dirnames: list):
+    """ROS4HC test data uses a different layout and is validated by ros4hc_validator."""
+    if os.path.normpath(path) == os.path.normpath(test_data_base_dir) and ros4hc_namespace in dirnames:
+        dirnames.remove(ros4hc_namespace)
+
+
 def count_data_files():
     total_files = 0
 
-    for path, _, test_data_filenames in os.walk(test_data_base_dir):
+    for path, dirnames, test_data_filenames in os.walk(test_data_base_dir):
+        skip_ros4hc_directory(path, dirnames)
         for filename in test_data_filenames:
             if is_data_file(filename):
                 total_files += 1
@@ -162,7 +174,8 @@ def validate_data_files() -> int:
     total_validated = 0
     total_failures = 0
 
-    for path, _, test_data_filenames in os.walk(test_data_base_dir):
+    for path, dirnames, test_data_filenames in os.walk(test_data_base_dir):
+        skip_ros4hc_directory(path, dirnames)
 
         for test_data_filename in test_data_filenames:
             if not is_data_file(test_data_filename):
@@ -188,4 +201,5 @@ load_synthetic_ieee_schemas()
 add_wildcard_versions_to_ref_resolver_store()
 
 validation_failure_count = validate_data_files()
+validation_failure_count += validate_ros4hc_data_files(schema_base_dir, test_data_base_dir)
 sys.exit(0 if validation_failure_count == 0 else 1)

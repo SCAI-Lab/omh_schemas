@@ -16,6 +16,19 @@
             "description": "match EMGInfo's session_id (if used)",
             "type": "string"
         },
+        "sequence_number": {
+            "description": "Monotonically increasing counter per session; lets receivers detect lost, duplicated or reordered messages on any transport.",
+            "type": "integer",
+            "minimum": 0
+        },
+        "timestamp_source": {
+            "description": "Source of the timestamps in effective_time_frame: the device clock at acquisition, or the receiver clock at arrival when the device provides no timestamp.",
+            "type": "string",
+            "enum": [
+                "device",
+                "receiver"
+            ]
+        },
         "channel_size": {
             "type": "integer"
         },
@@ -44,6 +57,8 @@
         }
     },
     "required": [
+        "sequence_number",
+        "timestamp_source",
         "emg",
         "signal_quality",
         "effective_time_frame"

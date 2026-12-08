@@ -1,0 +1,86 @@
+{
+    "header": {
+        "uuid": "3f2b9c1e-7a4d-4e8b-9c2a-1d5e6f7a8b9c",
+        "schema_id": {
+            "namespace": "ros4hc",
+            "name": "imu-data-series",
+            "version": "1.0"
+        },
+        "source_creation_date_time": "2025-07-04T08:45:00Z",
+        "modality": "sensed",
+        "acquisition_rate": {
+            "number_of_times": 100,
+            "time_window": {
+                "value": 1,
+                "unit": "sec"
+            }
+        },
+        "session_id": "IMU-Session-2025-07-04-A",
+        "time_synchronization": {
+            "method": "ntp",
+            "expected_accuracy_ms": 5
+        },
+        "data_path": {
+            "path": "direct",
+            "vendor_processing": [],
+            "clock_configurable": true
+        },
+        "data_size": {
+            "window_size_samples": 1
+        },
+        "device_identity": {
+            "device_manufacturer": "MotionSense",
+            "device_name": "MS-IMU9",
+            "device_type": "wearable",
+            "device_serial_number": "MS9-0042",
+            "device_firmware": "2.4.1"
+        },
+        "imu_info": {
+            "sensor_placement": "wrist"
+        }
+    },
+    "body": {
+        "session_id": "IMU-Session-2025-07-04-A",
+        "frame_id": "imu_link",
+        "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.7071,
+            "w": 0.7071
+        },
+        "orientation_covariance": [0.0025, 0, 0, 0, 0.0025, 0, 0, 0, 0.0025],
+        "angular_velocity": {
+            "angular_velocity_x": {
+                "value": 0.012,
+                "unit": "rad/s"
+            },
+            "angular_velocity_y": {
+                "value": -0.004,
+                "unit": "rad/s"
+            },
+            "angular_velocity_z": {
+                "value": 0.15,
+                "unit": "rad/s"
+            }
+        },
+        "angular_velocity_covariance": [0.0001, 0, 0, 0, 0.0001, 0, 0, 0, 0.0001],
+        "linear_acceleration": {
+            "acceleration_x": {
+                "value": 0.05,
+                "unit": "m/s^2"
+            },
+            "acceleration_y": {
+                "value": -0.02,
+                "unit": "m/s^2"
+            },
+            "acceleration_z": {
+                "value": 9.81,
+                "unit": "m/s^2"
+            }
+        },
+        "linear_acceleration_covariance": [0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01],
+        "effective_time_frame": {
+            "date_time": "2025-07-04T08:45:00.010Z"
+        }
+    }
+}

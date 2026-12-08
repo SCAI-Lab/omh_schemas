@@ -1,20 +1,31 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "https://w3id.org/ieee/ros4hc-schema/measurement_specification.json",
     "title": "Metadata of a specific measurement from an device",
     "description": "This schema represents the metadata of an device and its specific measurement",
     "type": "object",
-    "definitions": {
-        "min_max_value": {
-            "$ref": "../min-max-unit-value-1.x.json"
-        }
-    },
     "properties": {
+        "measuring_unit": {
+            "description": "Unit of measurement (e.g. bpm, mmHg, uV).",
+            "type": "string"
+        },
         "accuracy": {
             "type": "number"
         },
-        "measuring_value_range":{
-            "$ref": "#/definitions/min_max_value"
+        "measuring_value_range": {
+            "description": "Min and max detectable value, in measuring_unit.",
+            "type": "object",
+            "properties": {
+                "min_value": {
+                    "type": "number"
+                },
+                "max_value": {
+                    "type": "number"
+                }
+            },
+            "required": [
+                "min_value",
+                "max_value"
+            ]
         },
         "gain": {
             "type": "number"
@@ -26,6 +37,5 @@
             "type": "number"
         }
     },
-    "required": [
-    ]
+    "required": []
 }

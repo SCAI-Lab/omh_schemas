@@ -1,0 +1,15 @@
+{
+    "sequence_number": 42,
+    "timestamp_source": "device",
+    "session_id": "session-ecg-20250620-001",
+    "channel_size": 1,
+    "sample_size": 8,
+    "ecg": [0.05, 0.08, 0.15, 1.2, -0.3, 0.1, 0.25, 0.06],
+    "signal_quality": [0.99, 0.99, 0.98, 0.97, 0.97, 0.98, 0.99, 0.99],
+    "effective_time_frame": {
+        "time_interval": {
+            "start_date_time": "2025-06-20T08:00:00Z",
+            "end_date_time": "2025-06-20T08:00:00.032Z"
+        }
+    }
+}

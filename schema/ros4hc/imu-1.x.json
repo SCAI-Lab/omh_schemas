@@ -1,0 +1,135 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "IMU Data",
+    "description": "This schema represents inertial measurement unit (IMU) data: orientation, angular velocity and linear acceleration, each with its covariance. It mirrors the ROS sensor_msgs/Imu message. Covariance matrices are 3x3, row major, about the x, y and z axes. A covariance of all zeros means 'covariance unknown'. If a measurement is not produced by the sensor, set element 0 of its covariance to -1 and ignore the measurement.",
+    "type": "object",
+    "references": [
+        {
+            "description": "ROS sensor_msgs/Imu message definition.",
+            "url": "https://docs.ros2.org/latest/api/sensor_msgs/msg/Imu.html"
+        }
+    ],
+    "definitions": {
+        "acceleration_unit_value": {
+            "$ref": "../omh/acceleration-unit-value-1.x.json"
+        },
+        "angular_velocity_unit_value": {
+            "$ref": "../omh/angular-velocity-unit-value-1.x.json"
+        },
+        "time_frame": {
+            "$ref": "../omh/time-frame-1.0.json"
+        },
+        "covariance_3x3": {
+            "description": "Row-major 3x3 covariance matrix about the x, y and z axes. All zeros means unknown; element 0 set to -1 means the measurement is not provided.",
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 9,
+            "maxItems": 9
+        },
+        "quaternion": {
+            "description": "Orientation expressed as a quaternion (x, y, z, w), as in ROS geometry_msgs/Quaternion.",
+            "type": "object",
+            "properties": {
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                },
+                "z": {
+                    "type": "number"
+                },
+                "w": {
+                    "type": "number"
+                }
+            },
+            "required": [
+                "x",
+                "y",
+                "z",
+                "w"
+            ]
+        }
+    },
+    "properties": {
+        "session_id": {
+            "description": "match ImuInfo's session_id (if used)",
+            "type": "string"
+        },
+        "frame_id": {
+            "description": "Coordinate frame the data is expressed in (ROS std_msgs/Header frame_id).",
+            "type": "string"
+        },
+        "orientation": {
+            "description": "Orientation of the sensor frame (ROS geometry_msgs/Quaternion).",
+            "$ref": "#/definitions/quaternion"
+        },
+        "orientation_covariance": {
+            "description": "Row major about x, y, z axes.",
+            "$ref": "#/definitions/covariance_3x3"
+        },
+        "angular_velocity": {
+            "description": "Angular velocity about each axis (ROS geometry_msgs/Vector3), in rad/s.",
+            "type": "object",
+            "properties": {
+                "angular_velocity_x": {
+                    "$ref": "#/definitions/angular_velocity_unit_value"
+                },
+                "angular_velocity_y": {
+                    "$ref": "#/definitions/angular_velocity_unit_value"
+                },
+                "angular_velocity_z": {
+                    "$ref": "#/definitions/angular_velocity_unit_value"
+                }
+            },
+            "required": [
+                "angular_velocity_x",
+                "angular_velocity_y",
+                "angular_velocity_z"
+            ]
+        },
+        "angular_velocity_covariance": {
+            "description": "Row major about x, y, z axes.",
+            "$ref": "#/definitions/covariance_3x3"
+        },
+        "linear_acceleration": {
+            "description": "Linear acceleration along each axis (ROS geometry_msgs/Vector3), in m/s^2.",
+            "type": "object",
+            "properties": {
+                "acceleration_x": {
+                    "$ref": "#/definitions/acceleration_unit_value"
+                },
+                "acceleration_y": {
+                    "$ref": "#/definitions/acceleration_unit_value"
+                },
+                "acceleration_z": {
+                    "$ref": "#/definitions/acceleration_unit_value"
+                }
+            },
+            "required": [
+                "acceleration_x",
+                "acceleration_y",
+                "acceleration_z"
+            ]
+        },
+        "linear_acceleration_covariance": {
+            "description": "Row major x, y, z.",
+            "$ref": "#/definitions/covariance_3x3"
+        },
+        "effective_time_frame": {
+            "description": "The time at which the measurement is asserted as being valid (ROS std_msgs/Header stamp).",
+            "$ref": "#/definitions/time_frame"
+        }
+    },
+    "required": [
+        "orientation",
+        "orientation_covariance",
+        "angular_velocity",
+        "angular_velocity_covariance",
+        "linear_acceleration",
+        "linear_acceleration_covariance",
+        "effective_time_frame"
+    ]
+}

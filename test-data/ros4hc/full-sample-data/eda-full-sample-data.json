@@ -2,15 +2,37 @@
     "header": {
         "uuid": "8fbc23da-6a9f-4d9d-b9ad-fb3410f7a8cb",
         "schema_id": {
-            "namespace": "org.example.eda",
-            "name": "eda-lead",
+            "namespace": "ros4hc",
+            "name": "eda-info",
             "version": "1.0"
         },
         "source_creation_date_time": "2025-07-04T13:50:00Z",
         "modality": "sensed",
         "acquisition_rate": {
-            "value": 4,
-            "unit": "Hz"
+            "number_of_times": 4,
+            "time_window": {
+                "value": 1,
+                "unit": "sec"
+            }
+        },
+        "session_id": "session-eda-20250704-001",
+        "time_synchronization": {
+            "method": "ntp",
+            "expected_accuracy_ms": 5
+        },
+        "data_path": {
+            "path": "direct",
+            "vendor_processing": [],
+            "clock_configurable": true
+        },
+        "signal_quality_method": {
+            "name": "template-matching SQI",
+            "version": "1.0",
+            "reference": "https://example.org/sqi-method"
+        },
+        "data_size": {
+            "window_size_samples": 60,
+            "quality_window_size_samples": 15
         },
         "device_identity": {
             "device_manufacturer": "BioSense Ltd.",
@@ -18,59 +40,47 @@
             "device_type": "wearable",
             "device_serial_number": "BS-EDA-00042"
         },
-        "environmental_requirements": {
+        "operating_environment": {
             "battery_level": {
                 "value": 78,
                 "unit": "%"
             },
-            "minimal_operation_temperature": {
-                "value": -10,
-                "unit": "°C"
-            },
-            "maximal_operation_temperature": {
-                "value": 50,
+            "operation_temperature": {
+                "min_value": -10,
+                "max_value": 50,
                 "unit": "°C"
             },
             "maximal_relative_humidity": {
                 "value": 95,
                 "unit": "%"
             },
-            "minimal_atmospheric_pressure": {
-                "value": 0.8,
-                "unit": "atm"
-            },
-            "maximal_atmospheric_pressure": {
-                "value": 1.2,
+            "atmospheric_pressure": {
+                "min_value": 0.8,
+                "max_value": 1.2,
                 "unit": "atm"
             }
         },
-        "measurement_specs": {
-            "measuring_unit": "Micro Siemens",
-            "sampling_frequency_hz": 4,
-            "resolution": 0.1,
+        "measurement_specification": {
+            "measuring_unit": "uS",
             "accuracy": 0.95,
-            "max_range": 100,
-            "min_range": 0
-        },
-        "ecg_info": {
-            "sampling_frequency": {
-                "value": 4,
-                "unit": "Hz"
-            },
-            "window_size_samples": 60,
-            "quality_window_size_samples": 15,
-            "units": "Micro Siemens",
+            "resolution": 0.1,
             "gain": 1.0,
             "adc_resolution": 12,
-            "electrode_placement": [
-                "Wrist"
-            ],
-            "electrode_type": "Surface",
-            "measuring_technique": "Exosomatic",
-            "current_form": "DC"
+            "measuring_value_range": {
+                "min_value": 0,
+                "max_value": 100
+            }
+        },
+        "eda_info": {
+            "electrode_placement": ["wrist"],
+            "electrode_type": ["surface"],
+            "measuring_technique": "exosomatic",
+            "current_form": "dc"
         }
     },
     "body": {
+        "sequence_number": 42,
+        "timestamp_source": "device",
         "session_id": "session-eda-20250704-001",
         "sample_size": 60,
         "scl": [

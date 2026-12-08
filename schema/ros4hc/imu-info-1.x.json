@@ -1,0 +1,67 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "IMU Data Series",
+    "type": "object",
+    "description": "This schema represents an imu data series, i.e., an array of measures that share the same header.",
+    "definitions": {
+        "header": {
+            "$ref": "metadata/sensor-device-header-1.x.json"
+        },
+        "imu_body": {
+            "$ref": "imu-1.x.json"
+        },
+        "filter_base": {
+            "$ref": "filters/filter-base-1.x.json"
+        }
+    },
+    "properties": {
+        "header": {
+            "description": "The header of the data point.",
+            "type": "object",
+            "allOf": [
+                {
+                    "$ref": "#/definitions/header"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "imu_info": {
+                            "type": "object",
+                            "properties": {
+                                "sensor_placement": {
+                                    "type": "string",
+                                    "enum": [
+                                        "head",
+                                        "chest",
+                                        "back",
+                                        "waist",
+                                        "pelvis",
+                                        "upper_arm",
+                                        "forearm",
+                                        "wrist",
+                                        "hand",
+                                        "thigh",
+                                        "shank",
+                                        "ankle",
+                                        "foot",
+                                        "custom"
+                                    ]
+                                },
+                                "filters": {
+                                    "$ref": "#/definitions/filter_base"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "body": {
+            "$ref": "#/definitions/imu_body"
+        }
+    },
+    "required": [
+        "header",
+        "body"
+    ]
+}

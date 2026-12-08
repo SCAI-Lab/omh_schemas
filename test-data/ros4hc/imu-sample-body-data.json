@@ -1,0 +1,44 @@
+{
+    "session_id": "IMU-Session-2025-07-04-A",
+    "frame_id": "imu_link",
+    "orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.7071,
+        "w": 0.7071
+    },
+    "orientation_covariance": [0.0025, 0, 0, 0, 0.0025, 0, 0, 0, 0.0025],
+    "angular_velocity": {
+        "angular_velocity_x": {
+            "value": 0.012,
+            "unit": "rad/s"
+        },
+        "angular_velocity_y": {
+            "value": -0.004,
+            "unit": "rad/s"
+        },
+        "angular_velocity_z": {
+            "value": 0.15,
+            "unit": "rad/s"
+        }
+    },
+    "angular_velocity_covariance": [0.0001, 0, 0, 0, 0.0001, 0, 0, 0, 0.0001],
+    "linear_acceleration": {
+        "acceleration_x": {
+            "value": 0.05,
+            "unit": "m/s^2"
+        },
+        "acceleration_y": {
+            "value": -0.02,
+            "unit": "m/s^2"
+        },
+        "acceleration_z": {
+            "value": 9.81,
+            "unit": "m/s^2"
+        }
+    },
+    "linear_acceleration_covariance": [0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01],
+    "effective_time_frame": {
+        "date_time": "2025-07-04T08:45:00.010Z"
+    }
+}

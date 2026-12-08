@@ -1,0 +1,14 @@
+{
+    "sequence_number": 42,
+    "timestamp_source": "device",
+    "session_id": "bcg-session-20250620-001",
+    "sample_size": 8,
+    "bcg": [0.021, 0.023, 0.025, 0.027, 0.03, 0.028, 0.026, 0.024],
+    "signal_quality": [0.97, 0.98, 0.98, 0.99, 0.99, 0.98, 0.97, 0.97],
+    "effective_time_frame": {
+        "time_interval": {
+            "start_date_time": "2025-06-20T01:00:00Z",
+            "end_date_time": "2025-06-20T01:00:00.080Z"
+        }
+    }
+}
