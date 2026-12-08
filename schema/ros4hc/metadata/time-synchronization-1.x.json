@@ -1,0 +1,30 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Time synchronization",
+    "description": "Clock synchronization declared for a stream (R3), so that a receiver can judge whether the stream is suitable for its application.",
+    "type": "object",
+    "properties": {
+        "method": {
+            "description": "ptp: IEEE 1588 (Tier 1). ntp/sntp: synchronized system time (Tier 2). event_alignment: offset estimated by cross-correlating a shared transient. fixed_offset: constant offset for sensors without a transient-capable channel. none: clock not synchronized.",
+            "type": "string",
+            "enum": [
+                "unknown",
+                "none",
+                "ptp",
+                "ntp",
+                "sntp",
+                "event_alignment",
+                "fixed_offset",
+                "custom"
+            ]
+        },
+        "expected_accuracy_ms": {
+            "description": "Expected synchronization accuracy in milliseconds.",
+            "type": "number",
+            "minimum": 0
+        }
+    },
+    "required": [
+        "method"
+    ]
+}

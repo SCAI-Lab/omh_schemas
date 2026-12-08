@@ -1,6 +1,5 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "https://w3id.org/ieee/ros4hc-schema/device-identity-1.x.json",
     "title": "Device Identity Metadata",
     "description": "This schema represents the metadata of an device",
     "type": "object",
@@ -15,6 +14,10 @@
             "type": "string"
         },
         "device_serial_number": {
+            "type": "string"
+        },
+        "device_firmware": {
+            "description": "Firmware version running on the device (e.g. 2.4.1).",
             "type": "string"
         }
     },

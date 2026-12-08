@@ -1,5 +1,8 @@
 # This workaround is necessary because IEEE schemas have $refs to schemas which don't resolve, because
 # they're missing version numbers. Once those w3id.org rewrite rules are fixed, this can be removed.
+import json
+import os
+
 from validator_types import SchemaId
 
 ieee_schema_directories = {
@@ -69,6 +72,35 @@ ieee_schema_string_types = [
 ]
 
 
+ieee_schema_base_url = "https://opensource.ieee.org/omh/1752/-/raw/main/schemas"
+
+# Local copies of the IEEE schemas, see ieee-schemas/README.md.
+ieee_schema_local_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ieee-schemas")
+
+
+def ieee_schema_path(schema_name: str):
+    return "{}/{}-1.0.json".format(ieee_schema_directories[schema_name], schema_name)
+
+
+def ieee_schema_url(schema_name: str):
+    return "{}/{}".format(ieee_schema_base_url, ieee_schema_path(schema_name))
+
+
+def load_local_ieee_schemas():
+    """
+    :return: the local copies of the IEEE schemas, keyed by the URL they are referenced by and by their own
+             (unversioned) $id, which is what refs inside them are resolved against
+    """
+    schemas = {}
+    for schema_name in ieee_schema_directories.keys():
+        with open(os.path.join(ieee_schema_local_dir, ieee_schema_path(schema_name))) as file:
+            schema = json.load(file)
+        schemas[ieee_schema_url(schema_name)] = schema
+        if "$id" in schema:
+            schemas[schema["$id"]] = schema
+    return schemas
+
+
 def create_synthetic_ieee_schema(schema_id: SchemaId):
     return \
         {
@@ -77,7 +109,7 @@ def create_synthetic_ieee_schema(schema_id: SchemaId):
             "type": "string" if schema_id.name in ieee_schema_string_types else "object",
             "allOf": [
                 {
-                    "$ref": "https://opensource.ieee.org/omh/1752/-/raw/main/schemas/{}/{}-1.0.json".format(ieee_schema_directories[schema_id.name], schema_id.name)
+                    "$ref": ieee_schema_url(schema_id.name)
                 }
             ]
         }

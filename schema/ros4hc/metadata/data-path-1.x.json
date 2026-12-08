@@ -1,0 +1,34 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Data path",
+    "description": "How the data reach the publisher (R5). For closed devices this makes the resulting limitations visible: added latency, vendor-side processing, and a clock that cannot be set.",
+    "type": "object",
+    "properties": {
+        "path": {
+            "description": "direct: raw output read from the device or its firmware. vendor_sdk / vendor_api: re-published from the vendor's SDK or API.",
+            "type": "string",
+            "enum": [
+                "unknown",
+                "direct",
+                "vendor_sdk",
+                "vendor_api",
+                "custom"
+            ]
+        },
+        "vendor_processing": {
+            "description": "Processing known to be applied by the vendor before the data are exposed; empty if none is known.",
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "clock_configurable": {
+            "description": "Whether the device clock can be set; determines the synchronization methods available under R3.",
+            "type": "boolean"
+        }
+    },
+    "required": [
+        "path",
+        "clock_configurable"
+    ]
+}

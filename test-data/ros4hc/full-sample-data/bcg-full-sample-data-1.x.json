@@ -2,15 +2,37 @@
     "header": {
         "uuid": "d4c10ef2-babc-4f2d-b7f5-b05a3c6151a7",
         "schema_id": {
-            "namespace": "org.example.health",
-            "name": "bcg",
+            "namespace": "ros4hc",
+            "name": "bcg-info",
             "version": "1.0"
         },
         "source_creation_date_time": "2025-07-04T12:00:00Z",
         "modality": "sensed",
         "acquisition_rate": {
-            "value": 100,
-            "unit": "Hz"
+            "number_of_times": 100,
+            "time_window": {
+                "value": 1,
+                "unit": "sec"
+            }
+        },
+        "session_id": "bcg-session-20250704-001",
+        "time_synchronization": {
+            "method": "ntp",
+            "expected_accuracy_ms": 5
+        },
+        "data_path": {
+            "path": "direct",
+            "vendor_processing": [],
+            "clock_configurable": true
+        },
+        "signal_quality_method": {
+            "name": "template-matching SQI",
+            "version": "1.0",
+            "reference": "https://example.org/sqi-method"
+        },
+        "data_size": {
+            "window_size_samples": 10,
+            "quality_window_size_samples": 10
         },
         "device_identity": {
             "device_manufacturer": "BioSensor Inc.",
@@ -18,69 +40,52 @@
             "device_type": "BedSensor",
             "device_serial_number": "BS2000-XYZ123"
         },
-        "environmental_requirements": {
+        "operating_environment": {
             "battery_level": {
                 "value": 85,
                 "unit": "%"
             },
-            "minimal_operation_temperature": {
-                "value": 10,
-                "unit": "°C"
-            },
-            "maximal_operation_temperature": {
-                "value": 40,
+            "operation_temperature": {
+                "min_value": 10,
+                "max_value": 40,
                 "unit": "°C"
             },
             "maximal_relative_humidity": {
                 "value": 90,
                 "unit": "%"
             },
-            "minimal_atmospheric_pressure": {
-                "value": 0.8,
-                "unit": "atm"
-            },
-            "maximal_atmospheric_pressure": {
-                "value": 1.2,
+            "atmospheric_pressure": {
+                "min_value": 0.8,
+                "max_value": 1.2,
                 "unit": "atm"
             }
         },
-        "measurement_specs": {
+        "measurement_specification": {
             "measuring_unit": "mV",
-            "sampling_frequency_hz": 100,
-            "resolution": 0.01,
             "accuracy": 0.95,
-            "max_range": 5,
-            "min_range": -5
-        },
-        "bcg_info": {
-            "session_id": "bcg-session-20250704-001",
-            "sampling_frequency": {
-                "value": 100,
-                "unit": "Hz"
-            },
-            "window_size_samples": 10,
-            "quality_window_size_samples": 10,
-            "units": "mV",
+            "resolution": 0.01,
             "gain": 2.0,
             "adc_resolution": 16,
-            "number_of_sensors": 3,
-            "sensor_placements": "Mattress",
-            "sensing_direction": "Dorso Ventral",
-            "sensing_modality": "Piezoelectric Film",
-            "measurement_system": "Starr"
+            "measuring_value_range": {
+                "min_value": -5,
+                "max_value": 5
+            }
+        },
+        "bcg_info": {
+            "units": "mV",
+            "sensor_placement": "mattress",
+            "sensing_direction": "dorso_ventral",
+            "sensing_modality": "piezoelectric_film",
+            "measurement_system": "starr"
         }
     },
     "body": {
+        "sequence_number": 42,
+        "timestamp_source": "device",
         "session_id": "bcg-session-20250704-001",
         "sample_size": 10,
-        "bcg": [
-            0.023, 0.045, 0.030, 0.025, 0.050,
-            0.055, 0.048, 0.052, 0.049, 0.051
-        ],
-        "signal_quality": [
-            0.95, 0.96, 0.93, 0.94, 0.97,
-            0.96, 0.92, 0.94, 0.95, 0.96
-        ],
+        "bcg": [0.023, 0.045, 0.03, 0.025, 0.05, 0.055, 0.048, 0.052, 0.049, 0.051],
+        "signal_quality": [0.95, 0.96, 0.93, 0.94, 0.97, 0.96, 0.92, 0.94, 0.95, 0.96],
         "effective_time_frame": {
             "time_interval": {
                 "start_date_time": "2025-07-04T12:00:00Z",

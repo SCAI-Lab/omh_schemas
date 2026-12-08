@@ -2,15 +2,18 @@
     "header": {
         "uuid": "123e4567-e89b-12d3-a456-426614174000",
         "schema_id": {
-            "namespace": "org.example.ecg",
-            "name": "ecg-lead",
+            "namespace": "ros4hc",
+            "name": "ecg-info",
             "version": "1.0"
         },
         "source_creation_date_time": "2025-07-04T13:45:00Z",
         "modality": "sensed",
         "acquisition_rate": {
-            "value": 250,
-            "unit": "Hz"
+            "number_of_times": 250,
+            "time_window": {
+                "value": 1,
+                "unit": "sec"
+            }
         },
         "external_datasheets": [
             {
@@ -18,65 +21,71 @@
                 "datasheet_reference": "https://example.org/device/datasheet"
             }
         ],
+        "session_id": "session-ecg-20250704-001",
+        "time_synchronization": {
+            "method": "ntp",
+            "expected_accuracy_ms": 5
+        },
+        "data_path": {
+            "path": "direct",
+            "vendor_processing": [],
+            "clock_configurable": true
+        },
+        "signal_quality_method": {
+            "name": "template-matching SQI",
+            "version": "1.0",
+            "reference": "https://example.org/sqi-method"
+        },
+        "data_size": {
+            "window_size_samples": 1000,
+            "quality_window_size_samples": 100
+        },
         "device_identity": {
             "device_manufacturer": "CardioTech Inc.",
             "device_name": "ECG-SensorX",
             "device_type": "wearable",
             "device_serial_number": "CT-ECG-00123"
         },
-        "environmental_requirements": {
+        "operating_environment": {
             "battery_level": {
                 "value": 85,
                 "unit": "%"
             },
-            "minimal_operation_temperature": {
-                "value": -5,
-                "unit": "°C"
-            },
-            "maximal_operation_temperature": {
-                "value": 45,
+            "operation_temperature": {
+                "min_value": -5,
+                "max_value": 45,
                 "unit": "°C"
             },
             "maximal_relative_humidity": {
                 "value": 90,
                 "unit": "%"
             },
-            "minimal_atmospheric_pressure": {
-                "value": 0.8,
-                "unit": "atm"
-            },
-            "maximal_atmospheric_pressure": {
-                "value": 1.2,
+            "atmospheric_pressure": {
+                "min_value": 0.8,
+                "max_value": 1.2,
                 "unit": "atm"
             }
         },
-        "measurement_specs": {
-            "measuring_unit": "µV",
-            "sampling_frequency_hz": 250,
-            "resolution": 0.5,
+        "measurement_specification": {
+            "measuring_unit": "uV",
             "accuracy": 0.98,
-            "max_range": 5000,
-            "min_range": -5000
-        },
-        "ecg_info": {
-            "sampling_frequency": {
-                "value": 250,
-                "unit": "Hz"
-            },
-            "window_size_samples": 1000,
-            "quality_window_size_samples": 100,
-            "units": "µV",
+            "resolution": 0.5,
             "gain": 0.01,
             "adc_resolution": 16,
-            "electrode_placement": [
-                "Chest",
-                "Left Arm",
-                "Right Arm"
-            ],
-            "lead_type": "II"
+            "measuring_value_range": {
+                "min_value": -5000,
+                "max_value": 5000
+            }
+        },
+        "ecg_info": {
+            "units": "uV",
+            "electrode_placement": ["chest", "left_arm", "right_arm"],
+            "lead_type": ["II"]
         }
     },
     "body": {
+        "sequence_number": 42,
+        "timestamp_source": "device",
         "session_id": "session-ecg-20250704-001",
         "channel_size": 1,
         "sample_size": 1000,
@@ -84,9 +93,7 @@
             0.5, 0.7, 0.6, 0.4, 0.2, -0.1, -0.4, -0.6, -0.7, -0.5,
             0.1, 0.6, 0.8, 0.9, 1.0, 0.8, 0.5, 0.2, 0.0, -0.2
         ],
-        "signal_quality": [
-            0.98, 0.98, 0.97, 0.96, 0.95, 0.95, 0.94, 0.94, 0.93, 0.93
-        ],
+        "signal_quality": [0.98, 0.98, 0.97, 0.96, 0.95, 0.95, 0.94, 0.94, 0.93, 0.93],
         "effective_time_frame": {
             "time_interval": {
                 "start_date_time": "2025-07-04T13:45:00Z",

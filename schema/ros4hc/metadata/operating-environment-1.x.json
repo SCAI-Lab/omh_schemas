@@ -1,6 +1,5 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "https://w3id.org/ieee/ros4hc-schema/operating_environment.json",
     "title": "Operating environment of an device Metadata",
     "description": "This schema represents the metadata of an device and its operating environment",
     "type": "object",
